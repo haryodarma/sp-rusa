@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session, joinedload
 from ..db import models, database
 from ..utils import auth_utils, http_response as res
+from ..utils.diagnosis import hitung_diagnosis
 from ..schemas.prediction import (
     Prediction as PredictionSchema,
     PredictionCreate,
@@ -93,6 +94,43 @@ def get_prediction(id: int, db: Session = Depends(database.get_db)):
         return res.internal_error_response(message=f"Terjadi kesalahan: {str(e)}")
 
 
+@router.get("/{id}/calculation")
+def get_prediction_calculation(id: int, db: Session = Depends(database.get_db)):
+    """Rincian perhitungan CF + Dempster-Shafer untuk sebuah prediksi.
+
+    Dihitung ulang dari gejala yang tersimpan dan aturan pakar yang berlaku saat ini.
+    """
+    try:
+        prediction = (
+            db.query(models.Prediction)
+            .options(joinedload(models.Prediction.user_symptoms))
+            .filter(models.Prediction.id == id)
+            .first()
+        )
+        if not prediction:
+            return res.not_found_response("Data prediksi tidak ditemukan")
+
+        user_symptoms = [(us.symptom_id, us.cf) for us in prediction.user_symptoms]
+        symptom_ids = [sid for sid, _ in user_symptoms]
+
+        disease_map = {d.id: d for d in db.query(models.Disease).all()}
+        symptom_map = {
+            sym.id: sym
+            for sym in db.query(models.Symptom).filter(models.Symptom.id.in_(symptom_ids)).all()
+        }
+        expert_symptoms = (
+            db.query(models.ExpertSymptom)
+            .filter(models.ExpertSymptom.symptom_id.in_(symptom_ids))
+            .all()
+        )
+
+        hasil = hitung_diagnosis(user_symptoms, expert_symptoms, disease_map, symptom_map)
+        hasil["prediction_id"] = prediction.id
+        return res.ok_response(data=hasil)
+    except Exception as e:
+        return res.internal_error_response(message=f"Terjadi kesalahan: {str(e)}")
+
+
 @router.post("/")
 def create_prediction(
     request: PredictionCreate, db: Session = Depends(database.get_db)
@@ -114,116 +152,21 @@ def create_prediction(
             .all()
         )
 
-        daftar_bpa = []
-        for user_symptom in request.user_symptoms:
-            symptom_id = user_symptom.symptom_id
-            cf_user = user_symptom.cf
-            
-            # Filter relasi penyakit untuk gejala ini
-            relasi_db = [es for es in expert_symptoms if es.symptom_id == symptom_id]
-            
-            if len(relasi_db) > 0:
-                focal_set_list = []
-                cf_akhir_list = []
-                
-                for relasi in relasi_db:
-                    disease_id = relasi.disease_id
-                    mb = relasi.mb
-                    md = relasi.md
-                    
-                    cf_pakar = mb - md
-                    cf_akhir = cf_pakar * cf_user
-                    
-                    focal_set_list.append(disease_id)
-                    cf_akhir_list.append(cf_akhir)
-                
-                # Menggunakan rata-rata CF akhir sebagai nilai BPA focal set
-                total_cf = 0
-                for cf in cf_akhir_list:
-                    total_cf += cf
-                
-                mass_focal = total_cf / len(cf_akhir_list)
-                mass_theta = 1.0 - mass_focal
-                
-                focal_set = frozenset(focal_set_list)
-                
-                bpa = {
-                    focal_set: mass_focal,
-                    "theta": mass_theta
-                }
-                
-                daftar_bpa.append(bpa)
+        symptoms = db.query(models.Symptom).filter(models.Symptom.id.in_(symptom_ids)).all()
+        symptom_map = {sym.id: sym for sym in symptoms}
 
-        if len(daftar_bpa) == 0:
+        hasil = hitung_diagnosis(
+            [(us.symptom_id, us.cf) for us in request.user_symptoms],
+            expert_symptoms,
+            disease_map,
+            symptom_map,
+        )
+
+        if not any(l["ada_relasi"] for l in hasil["langkah_cf"]):
             return res.bad_request_response(message="Gejala yang dipilih tidak memiliki relasi penyakit")
-            
-        # Proses Kombinasi (Dempster-Shafer)
-        bpa_gabungan = daftar_bpa[0]
-        
-        for i in range(1, len(daftar_bpa)):
-            m1 = bpa_gabungan
-            m2 = daftar_bpa[i]
-            
-            hasil_sementara = {}
-            conflict_K = 0.0
-            
-            for focal1, mass1 in m1.items():
-                for focal2, mass2 in m2.items():
-                    perkalian = mass1 * mass2
-                    
-                    if focal1 == "theta" and focal2 == "theta":
-                        irisan = "theta"
-                    elif focal1 == "theta":
-                        irisan = focal2
-                    elif focal2 == "theta":
-                        irisan = focal1
-                    else:
-                        irisan = focal1.intersection(focal2)
-                        
-                    if irisan != "theta" and len(irisan) == 0:
-                        conflict_K += perkalian
-                    else:
-                        if irisan not in hasil_sementara:
-                            hasil_sementara[irisan] = 0.0
-                        hasil_sementara[irisan] += perkalian
-                        
-            pembagi = 1.0 - conflict_K
-            hasil_normalisasi = {}
-            
-            if pembagi == 0:
-                # Hindari division by zero jika conflict 100%
-                hasil_normalisasi = hasil_sementara
-            else:
-                for irisan, mass in hasil_sementara.items():
-                    hasil_normalisasi[irisan] = mass / pembagi
-                    
-            bpa_gabungan = hasil_normalisasi
 
-        # Cari ranking
-        ranking = []
-        for focal_set, mass in bpa_gabungan.items():
-            if focal_set != "theta":
-                if len(focal_set) == 1: # Hanya ambil focal set tunggal (1 penyakit)
-                    disease_id = list(focal_set)[0]
-                    disease_info = disease_map.get(disease_id)
-                    
-                    if disease_info:
-                        ranking.append({
-                            "disease_id": disease_id,
-                            "disease": disease_info.name,
-                            "handling": disease_info.handling,
-                            "mass": round(mass, 4),
-                            "percentage": round(mass * 100, 2)
-                        })
-                        
-        # Sort ranking berdasarkan nilai mass terbesar (tanpa lambda)
-        for i in range(len(ranking)):
-            for j in range(i + 1, len(ranking)):
-                if ranking[j]["mass"] > ranking[i]["mass"]:
-                    temp = ranking[i]
-                    ranking[i] = ranking[j]
-                    ranking[j] = temp
-                    
+        ranking = hasil["ranking"]
+
         diagnosis_utama = ranking[0] if len(ranking) > 0 else None
 
         # --- SIMPAN KE DATABASE ---

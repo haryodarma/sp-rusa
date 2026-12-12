@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 from src.db.database import SessionLocal, engine
 from src.db.models import Base, User, UserRole, Deer, Disease, Symptom, ExpertSymptom, Prediction, UserSymptom
 from src.utils.auth_utils import hash_password
+from src.utils.slug import make_slug
 
 def seed_all():
     db: Session = SessionLocal()
@@ -32,10 +33,10 @@ def seed_all():
 
         # 2. Seed Deers
         deers = [
-            Deer(name="Rusa Bawean"),
-            Deer(name="Rusa Timor"),
-            Deer(name="Rusa Totol"),
-            Deer(name="Rusa Sambar"),
+            Deer(name="Rusa Bawean", slug=make_slug("Rusa Bawean")),
+            Deer(name="Rusa Timor", slug=make_slug("Rusa Timor")),
+            Deer(name="Rusa Totol", slug=make_slug("Rusa Totol")),
+            Deer(name="Rusa Sambar", slug=make_slug("Rusa Sambar")),
         ]
         db.add_all(deers)
         db.flush()

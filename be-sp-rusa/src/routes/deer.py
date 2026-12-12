@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session, joinedload
 from ..db import models, database
 from ..utils import auth_utils, http_response as res
+from ..utils.slug import make_slug, normalize_slug
 from ..schemas.deer import Deer as DeerSchema, DeerCreate, DeerUpdate
 
 router = APIRouter(prefix="/deers", tags=["deers"], dependencies=[Depends(auth_utils.verify_token)])
@@ -56,7 +57,15 @@ def get_deer(id: int, db: Session = Depends(database.get_db)):
 def create_deer(request: DeerCreate, db: Session = Depends(database.get_db)):
     try:
         # 1. Konversi data request ke Model
-        new_deer = models.Deer(**request.model_dump())
+        data = request.model_dump()
+        # Slug diisi manual (otomatis huruf besar); jika kosong, dibuat dari nama
+        data["slug"] = normalize_slug(data["slug"]) if data.get("slug") else make_slug(data["name"])
+
+        slug_dipakai = db.query(models.Deer).filter(models.Deer.slug == data["slug"]).first()
+        if slug_dipakai:
+            return res.bad_request_response(message=f"Slug '{data['slug']}' sudah dipakai")
+
+        new_deer = models.Deer(**data)
         
         # 2. Simpan ke database
         db.add(new_deer)
@@ -80,7 +89,20 @@ def update_deer(id: int, request: DeerUpdate, db: Session = Depends(database.get
             return res.not_found_response("Data rusa tidak ditemukan")
             
         # 3. Update field data
-        for key, value in request.model_dump(exclude_unset=True).items():
+        update_data = request.model_dump(exclude_unset=True)
+        if update_data.get("slug"):
+            update_data["slug"] = normalize_slug(update_data["slug"])
+            slug_dipakai = (
+                db.query(models.Deer)
+                .filter(models.Deer.slug == update_data["slug"], models.Deer.id != id)
+                .first()
+            )
+            if slug_dipakai:
+                return res.bad_request_response(message=f"Slug '{update_data['slug']}' sudah dipakai")
+        else:
+            update_data.pop("slug", None)  # slug kosong = tidak diubah
+
+        for key, value in update_data.items():
             setattr(deer, key, value)
         
         # 4. Commit perubahan

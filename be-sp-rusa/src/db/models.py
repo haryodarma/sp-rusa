@@ -25,6 +25,7 @@ class Deer(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(255),nullable=False, unique=True)
+    slug: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     predictions : Mapped[List["Prediction"]] = relationship(back_populates="deer")
 
