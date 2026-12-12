@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { adminService } from '../../../api/adminService';
 import Button from '../../../components/Button';
 import { Loader2, Plus, Edit2, Trash2, X } from 'lucide-react';
+import TableToolbar from '../../../components/TableToolbar';
+import { matchesText } from '../../../hooks/useClientPaging';
 
 const MB_MD_OPTIONS = [
   { value: 1.0, label: 'Sangat Pasti / Pasti (1.0)' },
@@ -21,6 +23,9 @@ const RuleList = () => {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ id: null, disease_id: '', symptom_id: '', mb: 0.8, md: 0.0 });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [filterDisease, setFilterDisease] = useState('');
+  const [filterSymptom, setFilterSymptom] = useState('');
+  const [search, setSearch] = useState('');
 
   const fetchData = async () => {
     setIsLoading(true);
@@ -54,7 +59,8 @@ const RuleList = () => {
         md: rule.md 
       });
     } else {
-      setFormData({ id: null, disease_id: '', symptom_id: '', mb: 0.8, md: 0.0 });
+      // Jika filter penyakit aktif, otomatis pilih penyakit tersebut
+      setFormData({ id: null, disease_id: filterDisease, symptom_id: '', mb: 0.8, md: 0.0 });
     }
     setShowForm(true);
   };
@@ -98,6 +104,12 @@ const RuleList = () => {
   // Helper untuk get nama dari ID
   const getDiseaseName = (id) => diseases.find(d => d.id === id)?.name || id;
   const getSymptomName = (id) => symptoms.find(s => s.id === id)?.name || id;
+
+  const filteredRules = rules.filter(r =>
+    (!filterDisease || String(r.disease_id) === filterDisease) &&
+    (!filterSymptom || String(r.symptom_id) === filterSymptom) &&
+    matchesText(search, getDiseaseName(r.disease_id), getSymptomName(r.symptom_id))
+  );
 
   if (isLoading) return <div className="flex justify-center p-10"><Loader2 className="w-8 h-8 animate-spin text-emerald-600" /></div>;
 
@@ -195,6 +207,33 @@ const RuleList = () => {
         </div>
       )}
 
+      <TableToolbar
+        search={search}
+        onSearch={setSearch}
+        placeholder="Cari penyakit atau gejala..."
+        filters={[
+          {
+            key: 'disease',
+            label: 'Penyakit',
+            value: filterDisease,
+            onChange: setFilterDisease,
+            allLabel: 'Semua Penyakit',
+            options: diseases.map(d => ({ value: String(d.id), label: d.name })),
+          },
+          {
+            key: 'symptom',
+            label: 'Gejala',
+            value: filterSymptom,
+            onChange: setFilterSymptom,
+            allLabel: 'Semua Gejala',
+            options: symptoms.map(sy => ({ value: String(sy.id), label: sy.name })),
+          },
+        ]}
+        shown={filteredRules.length}
+        total={rules.length}
+        onReset={() => { setSearch(''); setFilterDisease(''); setFilterSymptom(''); }}
+      />
+
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -208,7 +247,14 @@ const RuleList = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {rules.map((rule) => {
+            {filteredRules.length === 0 && (
+              <tr>
+                <td colSpan={6} className="p-8 text-center text-slate-500">
+                  {rules.length === 0 ? 'Belum ada aturan pakar.' : 'Tidak ada aturan yang cocok dengan pencarian/filter.'}
+                </td>
+              </tr>
+            )}
+            {filteredRules.map((rule) => {
               const cf = (rule.mb - rule.md).toFixed(2);
               return (
                 <tr key={rule.id} className="hover:bg-slate-50">

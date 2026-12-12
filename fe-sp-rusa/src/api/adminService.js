@@ -1,10 +1,24 @@
 import axiosInstance from './axiosInstance';
 
+// Ambil semua halaman (backend membatasi limit maksimal 100 per request)
+const fetchAll = async (url) => {
+  const items = [];
+  let page = 1;
+  let totalPages = 1;
+  do {
+    const res = await axiosInstance.get(`${url}?page=${page}&limit=100`);
+    const data = res.data.data;
+    items.push(...(data.items || []));
+    totalPages = data.total_pages || 1;
+    page += 1;
+  } while (page <= totalPages);
+  return items;
+};
+
 export const adminService = {
   // --- Gejala ---
   getSymptoms: async () => {
-    const res = await axiosInstance.get('/api/symptoms/?page=1&limit=100');
-    return res.data.data.items || [];
+    return fetchAll('/api/symptoms/');
   },
   createSymptom: async (data) => {
     const res = await axiosInstance.post('/api/symptoms/', data);
@@ -21,8 +35,7 @@ export const adminService = {
 
   // --- Penyakit ---
   getDiseases: async () => {
-    const res = await axiosInstance.get('/api/diseases/?page=1&limit=100');
-    return res.data.data.items || [];
+    return fetchAll('/api/diseases/');
   },
   createDisease: async (data) => {
     const res = await axiosInstance.post('/api/diseases/', data);
@@ -39,8 +52,7 @@ export const adminService = {
 
   // --- Expert Symptoms (Rule CF) ---
   getRules: async () => {
-    const res = await axiosInstance.get('/api/expert-symptoms/?page=1&limit=100');
-    return res.data.data.items || [];
+    return fetchAll('/api/expert-symptoms/');
   },
   createRule: async (data) => {
     const res = await axiosInstance.post('/api/expert-symptoms/', data);
@@ -56,10 +68,7 @@ export const adminService = {
   },
 
   // --- Kelola User ---
-  getUsers: async (page = 1, limit = 10) => {
-    const res = await axiosInstance.get(`/api/users/?page=${page}&limit=${limit}`);
-    return res.data.data;
-  },
+  getUsers: async () => fetchAll('/api/users/'),
   createUser: async (data) => {
     const res = await axiosInstance.post('/api/users/', data);
     return res.data.data;
@@ -74,9 +83,8 @@ export const adminService = {
   },
 
   // --- Data Rusa ---
-  getDeers: async (page = 1, limit = 50) => {
-    const res = await axiosInstance.get(`/api/deers/?page=${page}&limit=${limit}`);
-    return res.data.data.items || [];
+  getDeers: async () => {
+    return fetchAll('/api/deers/');
   },
   createDeer: async (data) => {
     const res = await axiosInstance.post('/api/deers/', data);
@@ -92,20 +100,14 @@ export const adminService = {
   },
 
   // --- Gejala yang Dialami User (Monitoring) ---
-  getUserSymptoms: async (page = 1, limit = 10) => {
-    const res = await axiosInstance.get(`/api/user-symptoms/?page=${page}&limit=${limit}`);
-    return res.data.data;
-  },
+  getUserSymptoms: async () => fetchAll('/api/user-symptoms/'),
   getUserSymptomById: async (id) => {
     const res = await axiosInstance.get(`/api/user-symptoms/${id}`);
     return res.data.data;
   },
 
   // --- Prediksi & Diagnosis (Monitoring) ---
-  getPredictions: async (page = 1, limit = 10) => {
-    const res = await axiosInstance.get(`/api/predictions/?page=${page}&limit=${limit}`);
-    return res.data.data;
-  },
+  getPredictions: async () => fetchAll('/api/predictions/'),
   getPredictionById: async (id) => {
     const res = await axiosInstance.get(`/api/predictions/${id}`);
     return res.data.data;

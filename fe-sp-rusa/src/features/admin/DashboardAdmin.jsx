@@ -43,7 +43,7 @@ const DashboardAdmin = () => {
     <div>
       <div className="mb-8">
         <h2 className="text-2xl font-bold text-slate-900">Ikhtisar Sistem</h2>
-        <p className="text-slate-500 mt-1">Ringkasan data master sistem pakar CervoCare.</p>
+        <p className="text-slate-500 mt-1">Ringkasan data master sistem pakar RusaCare.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -1,0 +1,20 @@
+﻿Kode	Gejala	Dipakai oleh penyakit
+G01	Penurunan nafsu makan (Anoreksia)	Kembung; Indigesti; Helminthiasis
+G02	Adanya distensi/perbesaran pada perut bagian kiri	Kembung
+G03	Frekuensi nafas cepat (Takipnea)	Kembung
+G04	Lemas (Lethargi)	Kembung; Indigesti; Myiasis
+G05	Air liur meningkat (Hipersalivasi)	Kembung; Indigesti
+G06	Perilaku tidak nyaman menendang-nendang perut	Kembung
+G07	Tidak adanya pergerakan usus bagian rumen	Indigesti
+G08	Konsistensi feses berubah	Indigesti
+G09	Frekuensi nafas menurun (Bradipnea)	Indigesti
+G10	Diare	Helminthiasis
+G11	Berat badan menurun (Kurus)	Helminthiasis; Scabies; Myiasis
+G12	Selaput lendir pucat (Anemia)	Helminthiasis; Scabies
+G13	Bulu kusam dan rontok	Helminthiasis; Scabies
+G14	Adanya pembengkakan pada bagian bawah leher (Bottle Jaw)	Helminthiasis
+G15	Kulit gatal (Pruritus)	Scabies; Myiasis
+G16	Keropeng pada kulit (Crusta)	Scabies
+G17	Muncul luka terbuka dan bernanah	Scabies; Myiasis
+G18	Belatung pada luka	Myiasis
+G19	Adanya jaringan mati (Nekrotik)	Myiasis

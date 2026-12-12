@@ -3,13 +3,16 @@ import { adminService } from '../../../api/adminService';
 import Button from '../../../components/Button';
 import Input from '../../../components/Input';
 import { Loader2, Plus, Edit2, Trash2, X } from 'lucide-react';
+import TableToolbar from '../../../components/TableToolbar';
+import { matchesText } from '../../../hooks/useClientPaging';
 
 const DeerList = () => {
   const [deers, setDeers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({ id: null, name: '' });
+  const [formData, setFormData] = useState({ id: null, name: '', slug: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [search, setSearch] = useState('');
 
   const fetchDeers = async () => {
     setIsLoading(true);
@@ -29,9 +32,9 @@ const DeerList = () => {
 
   const handleOpenForm = (deer = null) => {
     if (deer) {
-      setFormData({ id: deer.id, name: deer.name });
+      setFormData({ id: deer.id, name: deer.name, slug: deer.slug || '' });
     } else {
-      setFormData({ id: null, name: '' });
+      setFormData({ id: null, name: '', slug: '' });
     }
     setShowForm(true);
   };
@@ -41,14 +44,14 @@ const DeerList = () => {
     setIsSubmitting(true);
     try {
       if (formData.id) {
-        await adminService.updateDeer(formData.id, { name: formData.name });
+        await adminService.updateDeer(formData.id, { name: formData.name, slug: formData.slug });
       } else {
-        await adminService.createDeer({ name: formData.name });
+        await adminService.createDeer({ name: formData.name, slug: formData.slug });
       }
       setShowForm(false);
       fetchDeers();
     } catch (error) {
-      alert('Gagal menyimpan data rusa');
+      alert(error.response?.data?.message || 'Gagal menyimpan data rusa');
     } finally {
       setIsSubmitting(false);
     }
@@ -65,6 +68,8 @@ const DeerList = () => {
     }
   };
 
+  const filteredDeers = deers.filter(d => matchesText(search, d.name, d.slug, d.id));
+
   if (isLoading) return <div className="flex justify-center p-10"><Loader2 className="w-8 h-8 animate-spin text-emerald-600" /></div>;
 
   return (
@@ -72,7 +77,7 @@ const DeerList = () => {
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-xl font-bold text-slate-900">Kelola Data Rusa</h2>
-          <p className="text-sm text-slate-500">Daftar rusa yang didaftarkan ke sistem CervoCare.</p>
+          <p className="text-sm text-slate-500">Daftar rusa yang didaftarkan ke sistem RusaCare.</p>
         </div>
         <Button onClick={() => handleOpenForm()} className="gap-2">
           <Plus className="w-4 h-4" /> Tambah Rusa
@@ -97,10 +102,29 @@ const DeerList = () => {
                 required
               />
             </div>
+            <div className="flex-1">
+              <Input
+                label="Slug"
+                value={formData.slug}
+                onChange={e => setFormData({...formData, slug: e.target.value.toUpperCase()})}
+                placeholder="Contoh: RUSA-TIMUR-A12"
+                className="font-mono uppercase"
+                required
+              />
+            </div>
             <Button type="submit" isLoading={isSubmitting}>Simpan</Button>
           </form>
         </div>
       )}
+
+      <TableToolbar
+        search={search}
+        onSearch={setSearch}
+        placeholder="Cari nama, slug, atau ID rusa..."
+        shown={filteredDeers.length}
+        total={deers.length}
+        onReset={() => setSearch('')}
+      />
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <table className="w-full text-left border-collapse">
@@ -108,19 +132,21 @@ const DeerList = () => {
             <tr className="bg-slate-50 border-b border-slate-200 text-sm text-slate-600 font-semibold uppercase tracking-wider">
               <th className="p-4 pl-6 w-16">ID</th>
               <th className="p-4">Nama/Tag Rusa</th>
+              <th className="p-4">Slug</th>
               <th className="p-4 text-right pr-6 w-32">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {deers.length === 0 ? (
+            {filteredDeers.length === 0 ? (
               <tr>
-                <td colSpan="3" className="p-8 text-center text-slate-400">Tidak ada data rusa.</td>
+                <td colSpan="4" className="p-8 text-center text-slate-400">{deers.length === 0 ? 'Tidak ada data rusa.' : 'Tidak ada rusa yang cocok dengan pencarian.'}</td>
               </tr>
             ) : (
-              deers.map((deer) => (
+              filteredDeers.map((deer) => (
                 <tr key={deer.id} className="hover:bg-slate-50">
                   <td className="p-4 pl-6 font-medium text-slate-500">#{deer.id}</td>
                   <td className="p-4 font-semibold text-slate-900">{deer.name}</td>
+                  <td className="p-4 font-mono text-sm text-slate-600">{deer.slug || '-'}</td>
                   <td className="p-4 pr-6 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <button onClick={() => handleOpenForm(deer)} className="p-2 text-slate-400 hover:text-blue-600 bg-slate-50 hover:bg-blue-50 rounded-lg transition-colors">

@@ -3,6 +3,8 @@ import { adminService } from '../../../api/adminService';
 import Button from '../../../components/Button';
 import Input from '../../../components/Input';
 import { Loader2, Plus, Edit2, Trash2, X } from 'lucide-react';
+import TableToolbar from '../../../components/TableToolbar';
+import { matchesText } from '../../../hooks/useClientPaging';
 
 const PenyakitList = () => {
   const [diseases, setDiseases] = useState([]);
@@ -10,6 +12,7 @@ const PenyakitList = () => {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ id: null, name: '', handling: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [search, setSearch] = useState('');
 
   const fetchDiseases = async () => {
     setIsLoading(true);
@@ -65,6 +68,8 @@ const PenyakitList = () => {
     }
   };
 
+  const filteredDiseases = diseases.filter(d => matchesText(search, d.name, d.handling, d.id));
+
   if (isLoading) return <div className="flex justify-center p-10"><Loader2 className="w-8 h-8 animate-spin text-emerald-600" /></div>;
 
   return (
@@ -111,6 +116,15 @@ const PenyakitList = () => {
         </div>
       )}
 
+      <TableToolbar
+        search={search}
+        onSearch={setSearch}
+        placeholder="Cari nama penyakit atau penanganan..."
+        shown={filteredDiseases.length}
+        total={diseases.length}
+        onReset={() => setSearch('')}
+      />
+
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -122,7 +136,12 @@ const PenyakitList = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {diseases.map((disease) => (
+            {filteredDiseases.length === 0 && (
+              <tr>
+                <td colSpan="4" className="p-8 text-center text-slate-400">Tidak ada penyakit yang cocok.</td>
+              </tr>
+            )}
+            {filteredDiseases.map((disease) => (
               <tr key={disease.id} className="hover:bg-slate-50">
                 <td className="p-4 pl-6 font-medium text-slate-500">#{disease.id}</td>
                 <td className="p-4 font-bold text-slate-900">{disease.name}</td>

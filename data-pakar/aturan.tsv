@@ -1,0 +1,31 @@
+﻿Kode Penyakit	Penyakit	Kode Gejala	Gejala	MB	MD	CF
+P01	Kembung (Bloat/Thympani)	G01	Penurunan nafsu makan (Anoreksia)	0,7	0,1	0,6
+P01	Kembung (Bloat/Thympani)	G02	Adanya distensi/perbesaran pada perut bagian kiri	1	0,2	0,8
+P01	Kembung (Bloat/Thympani)	G03	Frekuensi nafas cepat (Takipnea)	0,6	0,2	0,4
+P01	Kembung (Bloat/Thympani)	G04	Lemas (Lethargi)	0,7	0,1	0,6
+P01	Kembung (Bloat/Thympani)	G05	Air liur meningkat (Hipersalivasi)	0,5	0,1	0,4
+P01	Kembung (Bloat/Thympani)	G06	Perilaku tidak nyaman menendang-nendang perut	0,5	0,1	0,4
+P02	Indigesti	G01	Penurunan nafsu makan (Anoreksia)	0,8	0,2	0,6
+P02	Indigesti	G07	Tidak adanya pergerakan usus bagian rumen	0,9	0,1	0,8
+P02	Indigesti	G08	Konsistensi feses berubah	0,7	0,1	0,6
+P02	Indigesti	G09	Frekuensi nafas menurun (Bradipnea)	0,2	0,8	-0,6
+P02	Indigesti	G04	Lemas (Lethargi)	0,8	0,2	0,6
+P02	Indigesti	G05	Air liur meningkat (Hipersalivasi)	0,2	0,6	-0,4
+P03	Helminthiasis (Cacingan)	G10	Diare	0,8	0,2	0,6
+P03	Helminthiasis (Cacingan)	G01	Penurunan nafsu makan (Anoreksia)	0,6	0,2	0,4
+P03	Helminthiasis (Cacingan)	G11	Berat badan menurun (Kurus)	1	0,2	0,8
+P03	Helminthiasis (Cacingan)	G12	Selaput lendir pucat (Anemia)	0,7	0,1	0,6
+P03	Helminthiasis (Cacingan)	G13	Bulu kusam dan rontok	0,7	0,1	0,6
+P03	Helminthiasis (Cacingan)	G14	Adanya pembengkakan pada bagian bawah leher (Bottle Jaw)	0,5	0,6	-0,1
+P04	Scabies	G15	Kulit gatal (Pruritus)	0,9	0,1	0,8
+P04	Scabies	G16	Keropeng pada kulit (Crusta)	1	0	1
+P04	Scabies	G17	Muncul luka terbuka dan bernanah	0,8	0,2	0,6
+P04	Scabies	G11	Berat badan menurun (Kurus)	0,5	0,3	0,2
+P04	Scabies	G13	Bulu kusam dan rontok	0,8	0,2	0,6
+P04	Scabies	G12	Selaput lendir pucat (Anemia)	0,6	0,2	0,4
+P05	Myiasis	G18	Belatung pada luka	1	0	1
+P05	Myiasis	G19	Adanya jaringan mati (Nekrotik)	0,9	0,1	0,8
+P05	Myiasis	G15	Kulit gatal (Pruritus)	0,6	0,2	0,4
+P05	Myiasis	G04	Lemas (Lethargi)	0,2	0,6	-0,4
+P05	Myiasis	G11	Berat badan menurun (Kurus)	0,2	0,6	-0,4
+P05	Myiasis	G17	Muncul luka terbuka dan bernanah	0,9	0,1	0,8

@@ -29,7 +29,7 @@ const UserLayout = () => {
                 <div className="bg-emerald-100 p-1.5 rounded-lg">
                   <Stethoscope className="w-6 h-6 text-emerald-600" />
                 </div>
-                <span className="font-bold text-xl text-slate-800 tracking-tight hidden sm:block">CervoCare</span>
+                <span className="font-bold text-xl text-slate-800 tracking-tight hidden sm:block">RusaCare</span>
               </div>
               {/* Desktop Nav */}
               <div className="hidden sm:flex items-center gap-1">

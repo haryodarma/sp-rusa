@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { adminService } from '../../../api/adminService';
 import Button from '../../../components/Button';
 import Input from '../../../components/Input';
-import { Loader2, Plus, Edit2, Trash2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Loader2, Plus, Edit2, Trash2, X } from 'lucide-react';
+import TableToolbar from '../../../components/TableToolbar';
+import Pagination from '../../../components/Pagination';
+import { useClientPaging, matchesText } from '../../../hooks/useClientPaging';
 
 const UserList = () => {
   const [users, setUsers] = useState([]);
@@ -11,19 +14,13 @@ const UserList = () => {
   const [formData, setFormData] = useState({ id: null, name: '', email: '', role: 'guest', password: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Pagination states
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalItems, setTotalItems] = useState(0);
-  const limit = 10;
+  const [search, setSearch] = useState('');
+  const [filterRole, setFilterRole] = useState('');
 
   const fetchUsers = async () => {
     setIsLoading(true);
     try {
-      const data = await adminService.getUsers(page, limit);
-      setUsers(data.items || []);
-      setTotalPages(data.total_pages || 1);
-      setTotalItems(data.total || 0);
+      setUsers(await adminService.getUsers());
     } catch (error) {
       console.error(error);
     } finally {
@@ -33,7 +30,7 @@ const UserList = () => {
 
   useEffect(() => {
     fetchUsers();
-  }, [page]);
+  }, []);
 
   const handleOpenForm = (user = null) => {
     if (user) {
@@ -89,6 +86,12 @@ const UserList = () => {
       }
     }
   };
+
+  const filteredUsers = users.filter(u =>
+    (!filterRole || u.role === filterRole) &&
+    matchesText(search, u.name, u.email)
+  );
+  const { page, totalPages, pageItems, setPage } = useClientPaging(filteredUsers, `${search}|${filterRole}`);
 
   if (isLoading) return <div className="flex justify-center p-10"><Loader2 className="w-8 h-8 animate-spin text-emerald-600" /></div>;
 
@@ -157,6 +160,28 @@ const UserList = () => {
         </div>
       )}
 
+      <TableToolbar
+        search={search}
+        onSearch={setSearch}
+        placeholder="Cari nama atau email..."
+        filters={[
+          {
+            key: 'role',
+            label: 'Role',
+            value: filterRole,
+            onChange: setFilterRole,
+            allLabel: 'Semua Role',
+            options: [
+              { value: 'admin', label: 'Administrator' },
+              { value: 'guest', label: 'Guest / Pengunjung' },
+            ],
+          },
+        ]}
+        shown={filteredUsers.length}
+        total={users.length}
+        onReset={() => { setSearch(''); setFilterRole(''); }}
+      />
+
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -169,12 +194,12 @@ const UserList = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {users.length === 0 ? (
+            {pageItems.length === 0 ? (
               <tr>
-                <td colSpan="5" className="p-8 text-center text-slate-400">Tidak ada data user.</td>
+                <td colSpan="5" className="p-8 text-center text-slate-400">{users.length === 0 ? 'Tidak ada data user.' : 'Tidak ada user yang cocok dengan pencarian/filter.'}</td>
               </tr>
             ) : (
-              users.map((user) => (
+              pageItems.map((user) => (
                 <tr key={user.id} className="hover:bg-slate-50">
                   <td className="p-4 pl-6 font-medium text-slate-500">#{user.id}</td>
                   <td className="p-4 font-semibold text-slate-900">{user.name}</td>
@@ -202,33 +227,14 @@ const UserList = () => {
           </tbody>
         </table>
 
-        {/* Pagination Controls */}
-        {totalPages > 1 && (
-          <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-sm text-slate-500">
-              Menampilkan {users.length} dari {totalItems} data
-            </span>
-            <div className="flex gap-2">
-              <button
-                disabled={page === 1}
-                onClick={() => setPage(prev => Math.max(prev - 1, 1))}
-                className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <span className="flex items-center px-4 text-sm font-semibold text-slate-700">
-                Halaman {page} dari {totalPages}
-              </span>
-              <button
-                disabled={page === totalPages}
-                onClick={() => setPage(prev => Math.min(prev + 1, totalPages))}
-                className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 transition-colors"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={filteredUsers.length}
+          shown={pageItems.length}
+          onChange={setPage}
+        />
+
       </div>
     </div>
   );

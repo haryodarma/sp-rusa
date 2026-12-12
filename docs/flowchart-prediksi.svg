@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 1856" role="img">
+<title>Alur prediksi penyakit rusa (CF dan Dempster-Shafer)</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="1856" fill="#FFFFFF"/>
+<text x="340.0" y="22" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;fill:#2C2C2A">Alur prediksi penyakit rusa</text>
+<text x="340.0" y="40" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#5F5E5A">Certainty Factor + Dempster-Shafer</text>
+<rect x="170.0" y="58" width="200" height="36" rx="18.0" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="1"/>
+<text x="270" y="76.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#2C2C2A">Mulai: pengguna login</text>
+<rect x="110" y="114" width="320" height="338" rx="12" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="126" y="132" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;fill:#185FA5">Frontend (React): input</text>
+<rect x="150" y="148" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="1"/>
+<text x="270.0" y="164.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#0C447C">Buka halaman Prediksi Baru</text>
+<text x="270.0" y="184.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#185FA5">Muat daftar rusa dan gejala</text>
+<rect x="150" y="224" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="1"/>
+<text x="270.0" y="240.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#0C447C">Pilih rusa dan gejala</text>
+<text x="270.0" y="260.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#185FA5">Atur CF user tiap gejala</text>
+<polygon points="270,300 390.0,330.0 270,360 150.0,330.0" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+<text x="270" y="330.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;fill:#0C447C">Data sudah lengkap?</text>
+<text x="409" y="319" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#5F5E5A">Tidak</text>
+<rect x="450" y="306" width="190" height="48" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1"/>
+<text x="545.0" y="320.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#791F1F">Tampilkan pesan error</text>
+<text x="545.0" y="340.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#A32D2D">Minimal 1 gejala</text>
+<text x="284" y="373" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#5F5E5A">Ya</text>
+<rect x="150" y="384" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="1"/>
+<text x="270.0" y="400.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#0C447C">Kirim permintaan</text>
+<text x="270.0" y="420.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#185FA5">POST /api/predictions</text>
+<rect x="110" y="476" width="320" height="188" rx="12" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="126" y="494" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;fill:#534AB7">Backend: validasi</text>
+<rect x="150" y="510" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="526.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Ambil data penyakit</text>
+<text x="270.0" y="546.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">dan aturan pakar gejala dipilih</text>
+<polygon points="270,586 390.0,616.0 270,646 150.0,616.0" fill="#CECBF6" stroke="#534AB7" stroke-width="1"/>
+<text x="270" y="616.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;fill:#3C3489">Ada aturan pakar?</text>
+<text x="409" y="605" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#5F5E5A">Tidak</text>
+<rect x="450" y="592" width="190" height="48" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1"/>
+<text x="545.0" y="606.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#791F1F">Error 400</text>
+<text x="545.0" y="626.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#A32D2D">Gejala tanpa relasi</text>
+<text x="284" y="694" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#5F5E5A">Ya</text>
+<rect x="110" y="700" width="320" height="636" rx="12" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="126" y="718" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;fill:#534AB7">Backend: perhitungan</text>
+<rect x="150" y="734" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="750.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Hitung CF akhir tiap gejala</text>
+<text x="270.0" y="770.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">(MB − MD) × CF user</text>
+<rect x="150" y="810" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="826.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Bentuk BPA tiap gejala</text>
+<text x="270.0" y="846.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">Rata-rata CF akhir dan Θ</text>
+<rect x="150" y="886" width="240" height="44" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="908.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">M = BPA gejala pertama</text>
+<polygon points="270,954 390.0,984.0 270,1014 150.0,984.0" fill="#CECBF6" stroke="#534AB7" stroke-width="1"/>
+<text x="270" y="984.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;fill:#3C3489">Masih ada BPA lagi?</text>
+<text x="284" y="1028" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#5F5E5A">Ya</text>
+<rect x="150" y="1038" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="1054.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Kalikan massa tiap pasangan</text>
+<text x="270.0" y="1074.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">M × BPA berikutnya, cari irisan</text>
+<rect x="150" y="1114" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="1130.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Irisan kosong = konflik K</text>
+<text x="270.0" y="1150.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">Selain itu jumlahkan per irisan</text>
+<rect x="150" y="1190" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="1206.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Normalisasi</text>
+<text x="270.0" y="1226.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">Massa ÷ (1 − K), jadi M baru</text>
+<text x="401" y="973" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#5F5E5A">Tidak</text>
+<rect x="150" y="1268" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="1284.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Susun ranking penyakit</text>
+<text x="270.0" y="1304.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">Himpunan 1 penyakit, urut massa</text>
+<rect x="110" y="1340" width="320" height="176" rx="12" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="126" y="1358" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;fill:#534AB7">Backend: simpan hasil</text>
+<rect x="150" y="1374" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="1390.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Simpan ke database</text>
+<text x="270.0" y="1410.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">Prediction + UserSymptom</text>
+<rect x="150" y="1450" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="1"/>
+<text x="270.0" y="1466.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#3C3489">Kirim response</text>
+<text x="270.0" y="1486.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#534AB7">id, diagnosis, ranking</text>
+<rect x="110" y="1540" width="320" height="180" rx="12" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="126" y="1558" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;fill:#185FA5">Frontend (React): hasil</text>
+<rect x="150" y="1574" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="1"/>
+<text x="270.0" y="1590.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#0C447C">Tampilkan hasil</text>
+<text x="270.0" y="1610.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#185FA5">Top 5, urutan 1 di-highlight</text>
+<rect x="150" y="1650" width="240" height="52" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="1"/>
+<text x="270.0" y="1666.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#0C447C">Lihat detail perhitungan</text>
+<text x="270.0" y="1686.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#185FA5">GET /predictions/{id}/calculation</text>
+<rect x="200.0" y="1748" width="140" height="36" rx="18.0" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="1"/>
+<text x="270" y="1766.0" text-anchor="middle" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;fill:#2C2C2A">Selesai</text>
+<rect x="90" y="1808" width="16" height="16" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+<text x="114" y="1816" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#444441">Frontend</text>
+<rect x="210" y="1808" width="16" height="16" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="234" y="1816" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#444441">Backend</text>
+<rect x="330" y="1808" width="16" height="16" rx="3" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1"/>
+<text x="354" y="1816" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#444441">Penolakan / error</text>
+<polygon points="510,1816 520,1808 530,1816 520,1824" fill="#CECBF6" stroke="#534AB7" stroke-width="1"/>
+<text x="538" y="1816" text-anchor="start" dominant-baseline="central" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:normal;fill:#444441">Keputusan</text>
+<path d="M270 94 L270 128" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 200 L270 224" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 276 L270 300" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M390 330 L448 330" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 360 L270 384" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 436 L270 510" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 562 L270 586" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M390 616 L448 616" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 646 L270 734" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 786 L270 810" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 862 L270 886" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 930 L270 954" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 1014 L270 1038" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 1090 L270 1114" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 1166 L270 1190" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M150 1216 L130 1216 L130 984 L148 984" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M390 984 L412 984 L412 1294 L392 1294" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 1320 L270 1374" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 1426 L270 1450" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 1502 L270 1574" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 1626 L270 1650" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270 1702 L270 1748" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+</svg>

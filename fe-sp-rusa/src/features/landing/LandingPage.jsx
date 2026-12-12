@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Activity, ChevronRight, Stethoscope } from 'lucide-react';
+import { ShieldCheck, Activity, ChevronRight, Stethoscope, Search, FileText, Leaf } from 'lucide-react';
 
 const LandingPage = () => {
   return (
@@ -40,11 +40,68 @@ const LandingPage = () => {
         </div>
       </section>
 
+      {/* Tentang RusaCare */}
+      <section id="tentang" className="py-24 bg-slate-50 border-y border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm mb-4">
+              Tentang RusaCare
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Pengelolaan Konservasi Berbasis Teknologi
+            </h2>
+            <p className="mt-4 text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              Inovasi digital untuk mendukung kesehatan satwa dan pengelolaan konservasi dan keanekaragaman hayati yang berkelanjutan
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-10 mb-10 text-center">
+            <h3 className="text-2xl font-bold text-slate-900 mb-3">
+              Konservasi Rusa Timor <span className="italic font-semibold text-emerald-700">(Rusa timorensis)</span>
+            </h3>
+            <p className="text-slate-600 leading-relaxed max-w-3xl mx-auto">
+              Mendukung upaya pelestarian Rusa Timor melalui identifikasi dini gangguan kesehatan, penyediaan informasi penyakit, serta pengelolaan kesehatan satwa secara terarah dan berkelanjutan.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Search,
+                title: 'Deteksi Dini Penyakit',
+                text: 'Membantu mengidentifikasi kemungkinan penyakit rusa berdasarkan gejala klinis melalui sistem pakar.',
+              },
+              {
+                icon: FileText,
+                title: 'Rekam Medis Digital',
+                text: 'Menyimpan riwayat kesehatan, hasil diagnosis, dan tindakan penanganan rusa secara terstruktur dan terpusat.',
+              },
+              {
+                icon: Leaf,
+                title: 'Informasi untuk Pengelolaan Konservasi',
+                text: 'Menyediakan informasi kesehatan satwa sebagai bahan evaluasi dan pendukung pengambilan keputusan dalam pengelolaan konservasi.',
+              },
+            ].map(({ icon: Icon, title, text }) => (
+              <div
+                key={title}
+                className="group bg-white rounded-2xl p-8 border border-slate-200 hover:border-emerald-200 hover:shadow-md transition-all"
+              >
+                <div className="w-14 h-14 bg-emerald-50 rounded-xl border border-emerald-100 flex items-center justify-center mb-6 group-hover:bg-emerald-100 transition-colors">
+                  <Icon className="w-7 h-7 text-emerald-600" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">{title}</h3>
+                <p className="text-slate-600 leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Fitur & Cara Kerja */}
       <section className="py-24 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Bagaimana CervoCare Bekerja?</h2>
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Bagaimana RusaCare Bekerja?</h2>
             <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
               Proses diagnosis dirancang sesederhana mungkin bagi pengguna tanpa menghilangkan akurasi medis kepakaran.
             </p>

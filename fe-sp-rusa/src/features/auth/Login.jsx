@@ -64,7 +64,7 @@ const Login = () => {
             <Stethoscope className="w-8 h-8 text-emerald-600" />
           </div>
           <h2 className="text-2xl font-bold text-slate-900">Selamat Datang Kembali</h2>
-          <p className="text-slate-500 mt-2">Masuk untuk melanjutkan ke CervoCare</p>
+          <p className="text-slate-500 mt-2">Masuk untuk melanjutkan ke RusaCare</p>
         </div>
 
         {error && (

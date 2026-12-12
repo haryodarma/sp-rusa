@@ -87,7 +87,7 @@ const DashboardUser = () => {
       
       const response = await predictionService.createPrediction(predictionPayload);
       
-      navigate(`/prediksi/hasil/${response.id}`);
+      navigate(`/prediksi/hasil/${response.id}`, { state: { ranking: response.ranking || [] } });
     } catch (err) {
       const errorMsg = err.response?.data?.message || 'Terjadi kesalahan saat memproses prediksi. Pastikan server aktif.';
       setError(errorMsg);

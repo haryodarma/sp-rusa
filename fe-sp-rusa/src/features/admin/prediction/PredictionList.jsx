@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { adminService } from '../../../api/adminService';
-import { Loader2, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
+import { Loader2, Eye } from 'lucide-react';
+import TableToolbar from '../../../components/TableToolbar';
+import Pagination from '../../../components/Pagination';
+import { useClientPaging, matchesText } from '../../../hooks/useClientPaging';
 import { useNavigate } from 'react-router-dom';
 
 const PredictionList = () => {
@@ -8,19 +11,14 @@ const PredictionList = () => {
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
-  // Pagination states
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalItems, setTotalItems] = useState(0);
-  const limit = 10;
+  const [search, setSearch] = useState('');
+  const [filterDisease, setFilterDisease] = useState('');
+  const [filterDeer, setFilterDeer] = useState('');
 
   const fetchPredictions = async () => {
     setIsLoading(true);
     try {
-      const data = await adminService.getPredictions(page, limit);
-      setPredictions(data.items || []);
-      setTotalPages(data.total_pages || 1);
-      setTotalItems(data.total || 0);
+      setPredictions(await adminService.getPredictions());
     } catch (error) {
       console.error(error);
     } finally {
@@ -30,7 +28,30 @@ const PredictionList = () => {
 
   useEffect(() => {
     fetchPredictions();
-  }, [page]);
+  }, []);
+
+  const deerName = (p) => p.deer?.name || `Rusa #${p.deer_id}`;
+  const userName = (p) => p.user?.name || `User #${p.user_id}`;
+
+  const diseaseOptions = [
+    ...[...new Map(predictions.filter(p => p.disease).map(p => [String(p.disease.id), p.disease.name])).entries()]
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => a.label.localeCompare(b.label)),
+    { value: 'none', label: 'Tidak terdeteksi' },
+  ];
+  const deerOptions = [...new Map(predictions.map(p => [String(p.deer_id), deerName(p)])).entries()]
+    .map(([value, label]) => ({ value, label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+
+  const filteredPredictions = predictions.filter(p =>
+    (!filterDisease || (filterDisease === 'none' ? !p.disease : String(p.disease?.id) === filterDisease)) &&
+    (!filterDeer || String(p.deer_id) === filterDeer) &&
+    matchesText(search, p.id, deerName(p), p.disease?.name, userName(p), p.user?.email)
+  );
+  const { page, totalPages, pageItems, setPage } = useClientPaging(
+    filteredPredictions,
+    `${search}|${filterDisease}|${filterDeer}`
+  );
 
   if (isLoading) return <div className="flex justify-center p-10"><Loader2 className="w-8 h-8 animate-spin text-emerald-600" /></div>;
 
@@ -40,6 +61,19 @@ const PredictionList = () => {
         <h2 className="text-xl font-bold text-slate-900">Riwayat Prediksi & Diagnosis</h2>
         <p className="text-sm text-slate-500">Daftar rekam medis dan hasil diagnosis penyakit rusa (Read-Only).</p>
       </div>
+
+      <TableToolbar
+        search={search}
+        onSearch={setSearch}
+        placeholder="Cari ID, rusa, penyakit, atau user..."
+        filters={[
+          { key: 'disease', label: 'Hasil Diagnosis', value: filterDisease, onChange: setFilterDisease, allLabel: 'Semua Hasil', options: diseaseOptions },
+          { key: 'deer', label: 'Rusa', value: filterDeer, onChange: setFilterDeer, allLabel: 'Semua Rusa', options: deerOptions },
+        ]}
+        shown={filteredPredictions.length}
+        total={predictions.length}
+        onReset={() => { setSearch(''); setFilterDisease(''); setFilterDeer(''); }}
+      />
 
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <table className="w-full text-left border-collapse">
@@ -54,15 +88,15 @@ const PredictionList = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {predictions.length === 0 ? (
+            {pageItems.length === 0 ? (
               <tr>
-                <td colSpan="6" className="p-8 text-center text-slate-400">Tidak ada riwayat prediksi.</td>
+                <td colSpan="6" className="p-8 text-center text-slate-400">{predictions.length === 0 ? 'Tidak ada riwayat prediksi.' : 'Tidak ada data yang cocok dengan pencarian/filter.'}</td>
               </tr>
             ) : (
-              predictions.map((p) => (
+              pageItems.map((p) => (
                 <tr key={p.id} className="hover:bg-slate-50">
                   <td className="p-4 pl-6 font-medium text-slate-500">#{p.id}</td>
-                  <td className="p-4 font-semibold text-slate-900">{p.deer?.name || `Rusa #${p.deer_id}`}</td>
+                  <td className="p-4 font-semibold text-slate-900">{deerName(p)}</td>
                   <td className="p-4">
                     {p.disease ? (
                       <span className="text-slate-950 font-semibold">{p.disease.name}</span>
@@ -73,7 +107,7 @@ const PredictionList = () => {
                   <td className="p-4 font-medium text-emerald-600">
                     {p.cf !== null && p.cf !== undefined ? `${(p.cf * 100).toFixed(2)}%` : '-'}
                   </td>
-                  <td className="p-4 text-slate-600">{p.user?.name || `User #${p.user_id}`}</td>
+                  <td className="p-4 text-slate-600">{userName(p)}</td>
                   <td className="p-4 pr-6 text-right">
                     <button
                       onClick={() => navigate(`/admin/predictions/${p.id}`)}
@@ -88,33 +122,14 @@ const PredictionList = () => {
           </tbody>
         </table>
 
-        {/* Pagination Controls */}
-        {totalPages > 1 && (
-          <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-sm text-slate-500">
-              Menampilkan {predictions.length} dari {totalItems} data
-            </span>
-            <div className="flex gap-2">
-              <button
-                disabled={page === 1}
-                onClick={() => setPage(prev => Math.max(prev - 1, 1))}
-                className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <span className="flex items-center px-4 text-sm font-semibold text-slate-700">
-                Halaman {page} dari {totalPages}
-              </span>
-              <button
-                disabled={page === totalPages}
-                onClick={() => setPage(prev => Math.min(prev + 1, totalPages))}
-                className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 transition-colors"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={filteredPredictions.length}
+          shown={pageItems.length}
+          onChange={setPage}
+        />
+
       </div>
     </div>
   );

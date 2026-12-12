@@ -14,7 +14,7 @@ const GuestLayout = () => {
                 <div className="bg-emerald-100 p-2 rounded-lg group-hover:bg-emerald-200 transition-colors">
                   <Stethoscope className="w-6 h-6 text-emerald-600" />
                 </div>
-                <span className="font-bold text-xl text-slate-800 tracking-tight">CervoCare</span>
+                <span className="font-bold text-xl text-slate-800 tracking-tight">RusaCare</span>
               </Link>
             </div>
             <div className="flex items-center gap-4">
@@ -43,7 +43,7 @@ const GuestLayout = () => {
       {/* Footer */}
       <footer className="bg-white border-t border-slate-200 mt-auto">
         <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-slate-500">
-          <p>&copy; {new Date().getFullYear()} CervoCare. Sistem Pakar Prediksi Penyakit Rusa.</p>
+          <p>&copy; {new Date().getFullYear()} RusaCare. Sistem Pakar Prediksi Penyakit Rusa.</p>
         </div>
       </footer>
     </div>
